@@ -200,6 +200,7 @@ input::placeholder, textarea::placeholder { color: #9aa3a8; }
 .weight-calculator-item__info small { display: block; margin-top: .35rem; color: var(--muted); font-size: .68rem; }
 .weight-calculator-item__subtotal { min-height: 3rem; padding-bottom: .45rem; text-align: right; }
 .weight-calculator-item__subtotal strong { display: block; margin-top: .35rem; color: #087d6d; font: 700 1rem "DM Mono", monospace; }
+.weight-calculator-item__subtotal small { display: block; margin-top: .3rem; color: var(--muted); font-size: .64rem; }
 .weight-calculator-item.is-missing-weight { border-color: rgb(166 47 47 / 25%); }
 .weight-calculator-item.is-missing-weight .weight-calculator-item__info small { color: var(--danger); }
 .daily-records { margin-top: clamp(3.5rem, 7vw, 6rem); }

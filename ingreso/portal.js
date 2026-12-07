@@ -121,6 +121,10 @@ const orderStatuses = {
   cancelled: "Cancelado",
 };
 
+const productPackaging = {
+  "10": { unitsPerPackage: 30, packageName: "saco", packageNamePlural: "sacos" },
+};
+
 function localDateValue() {
   const now = new Date();
   const offset = now.getTimezoneOffset() * 60000;
@@ -591,6 +595,13 @@ function updateWeightCalculator() {
     const lineWeight = safeQuantity * unitWeight;
     const result = input.closest(".weight-calculator-item")?.querySelector("[data-line-weight]");
     if (result) result.textContent = `${numberLabel(lineWeight)} kg`;
+    const packaging = productPackaging[String(product?.code || "")];
+    const packageResult = input.closest(".weight-calculator-item")?.querySelector("[data-line-packages]");
+    if (packageResult && packaging) {
+      const packageCount = safeQuantity > 0 ? Math.ceil(safeQuantity / packaging.unitsPerPackage) : 0;
+      const packageLabel = packageCount === 1 ? packaging.packageName : packaging.packageNamePlural;
+      packageResult.textContent = `${numberLabel(packageCount)} ${packageLabel} necesario${packageCount === 1 ? "" : "s"}`;
+    }
     if (safeQuantity > 0) {
       includedLines += 1;
       totalKg += lineWeight;
@@ -631,8 +642,10 @@ function renderWeightCalculator() {
     name.textContent = product.name;
     const weight = document.createElement("small");
     const unitWeight = Number(product.weight_kg) || 0;
+    const packaging = productPackaging[String(product.code || "")];
+    const packagingText = packaging ? ` · ${numberLabel(packaging.unitsPerPackage)} unidades por ${packaging.packageName}` : "";
     weight.textContent = unitWeight > 0
-      ? `${numberLabel(unitWeight)} kg por ${String(product.unit || "unidad").toLowerCase()}`
+      ? `${numberLabel(unitWeight)} kg por ${String(product.unit || "unidad").toLowerCase()}${packagingText}`
       : "Peso unitario pendiente";
     if (unitWeight <= 0) article.classList.add("is-missing-weight");
     info.append(code, name, weight);
@@ -658,6 +671,12 @@ function renderWeightCalculator() {
     subtotalValue.dataset.lineWeight = "";
     subtotalValue.textContent = "0 kg";
     subtotal.append(subtotalLabel, subtotalValue);
+    if (packaging) {
+      const packageValue = document.createElement("small");
+      packageValue.dataset.linePackages = "";
+      packageValue.textContent = `0 ${packaging.packageNamePlural} necesarios`;
+      subtotal.append(packageValue);
+    }
 
     article.append(info, quantity, subtotal);
     return article;
