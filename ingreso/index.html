@@ -11,8 +11,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="portal.css?v=20261120-1" />
-    <script type="module" src="portal.js?v=20261120-1"></script>
+    <link rel="stylesheet" href="portal.css?v=20261207-1" />
+    <script type="module" src="portal.js?v=20261207-1"></script>
   </head>
   <body>
     <header class="portal-header">
@@ -76,14 +76,17 @@
             <button type="button" data-tab="stock">
               <span>03</span><strong>Stock</strong><i aria-hidden="true">→</i>
             </button>
+            <button type="button" data-tab="weight-calculator">
+              <span>04</span><strong>Calculadora</strong><i aria-hidden="true">→</i>
+            </button>
             <button type="button" data-tab="dispatch">
-              <span>04</span><strong>Despacho</strong><i aria-hidden="true">→</i>
+              <span>05</span><strong>Despacho</strong><i aria-hidden="true">→</i>
             </button>
             <button type="button" data-tab="users">
-              <span>05</span><strong>Usuarios</strong><i aria-hidden="true">→</i>
+              <span>06</span><strong>Usuarios</strong><i aria-hidden="true">→</i>
             </button>
             <button type="button" data-tab="reports">
-              <span>06</span><strong>Reportes</strong><i aria-hidden="true">→</i>
+              <span>07</span><strong>Reportes</strong><i aria-hidden="true">→</i>
             </button>
           </nav>
 
@@ -145,6 +148,21 @@
             <p class="form-message" data-stock-message role="alert" hidden></p>
             <div class="stock-summary" data-stock-summary></div>
             <div class="stock-grid" data-stock-list></div>
+          </section>
+
+          <section class="operation-panel weight-calculator-panel" data-panel="weight-calculator" hidden>
+            <header class="operation-heading weight-calculator-heading">
+              <div><span>Solo administración</span><h2>Calculadora de peso</h2></div>
+              <button class="refresh-button" type="button" data-reset-weight-calculator>Limpiar</button>
+            </header>
+            <p class="weight-calculator-note">Simula el peso de un pedido antes de solicitar movilidad. Ingresa las cantidades de uno o varios productos.</p>
+            <div class="weight-calculator-summary" aria-live="polite">
+              <article><span>Peso total</span><strong data-calculator-total-kg>0 kg</strong></article>
+              <article><span>Equivalencia</span><strong data-calculator-total-tons>0 t</strong></article>
+              <article><span>Productos incluidos</span><strong data-calculator-lines>0</strong></article>
+            </div>
+            <p class="form-message" data-calculator-message role="alert" hidden></p>
+            <div class="weight-calculator-grid" data-weight-calculator-products></div>
           </section>
 
           <section class="operation-panel dispatch-panel" data-panel="dispatch" hidden>

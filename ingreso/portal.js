@@ -36,6 +36,11 @@ const dom = {
   stockSummary: document.querySelector("[data-stock-summary]"),
   stockMessage: document.querySelector("[data-stock-message]"),
   stockList: document.querySelector("[data-stock-list]"),
+  calculatorProducts: document.querySelector("[data-weight-calculator-products]"),
+  calculatorTotalKg: document.querySelector("[data-calculator-total-kg]"),
+  calculatorTotalTons: document.querySelector("[data-calculator-total-tons]"),
+  calculatorLines: document.querySelector("[data-calculator-lines]"),
+  calculatorMessage: document.querySelector("[data-calculator-message]"),
   ordersDate: document.querySelector("[data-orders-date]"),
   ordersSearch: document.querySelector("[data-orders-search]"),
   ordersStatus: document.querySelector("[data-orders-status]"),
@@ -100,6 +105,7 @@ const permission = (name) =>
 const canUseProduction = () => permission("view_production") || permission("record_production");
 const canUseDemolding = () => permission("view_demolding") || permission("record_demolding");
 const canUseStock = () => permission("view_stock");
+const canUseWeightCalculator = () => state.profile?.role === "administrator";
 const canUseDispatch = () => permission("view_orders");
 const canManageUsers = () => permission("manage_users");
 const canUseReports = () => canUseProduction() || canUseDemolding();
@@ -266,16 +272,18 @@ function configureWorkspace() {
   const productionTab = dom.tabs.find((item) => item.dataset.tab === "production");
   const demoldingTab = dom.tabs.find((item) => item.dataset.tab === "demolding");
   const stockTab = dom.tabs.find((item) => item.dataset.tab === "stock");
+  const calculatorTab = dom.tabs.find((item) => item.dataset.tab === "weight-calculator");
   const dispatchTab = dom.tabs.find((item) => item.dataset.tab === "dispatch");
   const usersTab = dom.tabs.find((item) => item.dataset.tab === "users");
   const reportsTab = dom.tabs.find((item) => item.dataset.tab === "reports");
   productionTab.hidden = !canUseProduction();
   demoldingTab.hidden = !canUseDemolding();
   stockTab.hidden = !canUseStock();
+  calculatorTab.hidden = !canUseWeightCalculator();
   dispatchTab.hidden = !canUseDispatch();
   usersTab.hidden = !canManageUsers();
   reportsTab.hidden = !canUseReports();
-  dom.noPermissions.hidden = canUseProduction() || canUseDemolding() || canUseStock() || canUseDispatch() || canManageUsers() || canUseReports();
+  dom.noPermissions.hidden = canUseProduction() || canUseDemolding() || canUseStock() || canUseWeightCalculator() || canUseDispatch() || canManageUsers() || canUseReports();
   dom.productionSave.hidden = !permission("record_production");
   dom.demoldingSave.hidden = !permission("record_demolding");
   dom.overrideField.hidden = state.profile.role !== "administrator";
@@ -292,13 +300,15 @@ function configureWorkspace() {
         ? "demolding"
         : canUseStock()
           ? "stock"
-          : canUseDispatch()
-            ? "dispatch"
-            : canManageUsers()
-              ? "users"
-              : canUseReports()
-                ? "reports"
-                : null;
+          : canUseWeightCalculator()
+            ? "weight-calculator"
+            : canUseDispatch()
+              ? "dispatch"
+              : canManageUsers()
+                ? "users"
+                : canUseReports()
+                  ? "reports"
+                  : null;
   dom.panels.forEach((panel) => { panel.hidden = true; });
   if (initialTab) setActiveTab(initialTab);
 }
@@ -558,12 +568,102 @@ function downloadReportExcel() {
 async function fetchProducts() {
   const { data, error } = await supabase
     .from("products")
-    .select("id, code, name, unit, is_active")
+    .select("id, code, name, unit, weight_kg, is_active")
     .eq("is_active", true)
     .order("name");
   if (error) throw error;
   state.products = data || [];
   renderProducts("production");
+  if (canUseWeightCalculator()) renderWeightCalculator();
+}
+
+function updateWeightCalculator() {
+  if (!canUseWeightCalculator()) return;
+  let totalKg = 0;
+  let includedLines = 0;
+  let missingWeights = 0;
+
+  dom.calculatorProducts.querySelectorAll("input[data-calculator-product-id]").forEach((input) => {
+    const product = state.products.find((item) => item.id === input.dataset.calculatorProductId);
+    const quantity = Number(String(input.value).replace(",", "."));
+    const safeQuantity = Number.isFinite(quantity) && quantity > 0 ? quantity : 0;
+    const unitWeight = Number(product?.weight_kg) || 0;
+    const lineWeight = safeQuantity * unitWeight;
+    const result = input.closest(".weight-calculator-item")?.querySelector("[data-line-weight]");
+    if (result) result.textContent = `${numberLabel(lineWeight)} kg`;
+    if (safeQuantity > 0) {
+      includedLines += 1;
+      totalKg += lineWeight;
+      if (unitWeight <= 0) missingWeights += 1;
+    }
+  });
+
+  dom.calculatorTotalKg.textContent = `${numberLabel(totalKg)} kg`;
+  dom.calculatorTotalTons.textContent = `${numberLabel(totalKg / 1000)} t`;
+  dom.calculatorLines.textContent = numberLabel(includedLines);
+  setMessage(
+    dom.calculatorMessage,
+    missingWeights ? `${missingWeights} producto${missingWeights === 1 ? "" : "s"} seleccionado${missingWeights === 1 ? "" : "s"} no tiene${missingWeights === 1 ? "" : "n"} peso configurado.` : "",
+  );
+}
+
+function renderWeightCalculator() {
+  if (!canUseWeightCalculator()) return;
+  dom.calculatorProducts.replaceChildren();
+  if (!state.products.length) {
+    const empty = document.createElement("p");
+    empty.className = "records-empty";
+    empty.textContent = "No hay productos activos para simular.";
+    dom.calculatorProducts.append(empty);
+    updateWeightCalculator();
+    return;
+  }
+
+  const cards = state.products.map((product) => {
+    const article = document.createElement("article");
+    article.className = "weight-calculator-item";
+
+    const info = document.createElement("div");
+    info.className = "weight-calculator-item__info";
+    const code = document.createElement("span");
+    code.textContent = product.code || "Producto";
+    const name = document.createElement("strong");
+    name.textContent = product.name;
+    const weight = document.createElement("small");
+    const unitWeight = Number(product.weight_kg) || 0;
+    weight.textContent = unitWeight > 0
+      ? `${numberLabel(unitWeight)} kg por ${String(product.unit || "unidad").toLowerCase()}`
+      : "Peso unitario pendiente";
+    if (unitWeight <= 0) article.classList.add("is-missing-weight");
+    info.append(code, name, weight);
+
+    const quantity = document.createElement("label");
+    const quantityLabel = document.createElement("span");
+    quantityLabel.textContent = `Cantidad (${product.unit || "unidad"})`;
+    const input = document.createElement("input");
+    input.type = "number";
+    input.min = "0";
+    input.step = "0.001";
+    input.inputMode = "decimal";
+    input.placeholder = "0";
+    input.dataset.calculatorProductId = product.id;
+    input.setAttribute("aria-label", `Cantidad de ${product.name}`);
+    quantity.append(quantityLabel, input);
+
+    const subtotal = document.createElement("div");
+    subtotal.className = "weight-calculator-item__subtotal";
+    const subtotalLabel = document.createElement("span");
+    subtotalLabel.textContent = "Subtotal";
+    const subtotalValue = document.createElement("strong");
+    subtotalValue.dataset.lineWeight = "";
+    subtotalValue.textContent = "0 kg";
+    subtotal.append(subtotalLabel, subtotalValue);
+
+    article.append(info, quantity, subtotal);
+    return article;
+  });
+  dom.calculatorProducts.append(...cards);
+  updateWeightCalculator();
 }
 
 async function fetchBalances() {
@@ -1290,7 +1390,7 @@ async function openSession(session) {
   subscribeToOrders();
 
   try {
-    if (canUseProduction() || canUseDemolding()) await fetchProducts();
+    if (canUseProduction() || canUseDemolding() || canUseWeightCalculator()) await fetchProducts();
     await Promise.all([
       canUseProduction() ? loadRecords("production") : Promise.resolve(),
       canUseDemolding() ? fetchBalances().then(() => loadRecords("demolding")) : Promise.resolve(),
@@ -1336,7 +1436,14 @@ dom.logout.addEventListener("click", async () => {
 dom.tabs.forEach((button) => button.addEventListener("click", () => {
   setActiveTab(button.dataset.tab);
   if (button.dataset.tab === "stock") fetchStock().catch(() => {});
+  if (button.dataset.tab === "weight-calculator") updateWeightCalculator();
 }));
+
+dom.calculatorProducts.addEventListener("input", updateWeightCalculator);
+document.querySelector("[data-reset-weight-calculator]").addEventListener("click", () => {
+  dom.calculatorProducts.querySelectorAll("input[data-calculator-product-id]").forEach((input) => { input.value = ""; });
+  updateWeightCalculator();
+});
 
 dom.productionForm.addEventListener("submit", async (event) => {
   event.preventDefault();

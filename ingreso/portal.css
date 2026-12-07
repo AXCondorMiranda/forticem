@@ -188,6 +188,20 @@ input::placeholder, textarea::placeholder { color: #9aa3a8; }
 .stock-card.is-empty strong { color: #8b9599; }
 .stock-card.is-negative { border-color: rgb(166 47 47 / 35%); background: #fff1ef; }
 .stock-card.is-negative strong { color: var(--danger); }
+.weight-calculator-note { max-width: 50rem; margin: -1rem 0 1.5rem; color: var(--muted); font-size: .78rem; line-height: 1.6; }
+.weight-calculator-heading h2 { font-size: clamp(2.7rem, 5vw, 5rem); }
+.weight-calculator-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; margin-bottom: 1.5rem; }
+.weight-calculator-summary article { padding: 1.15rem; border: 1px solid var(--line); background: rgb(255 255 255 / 65%); }
+.weight-calculator-summary span, .weight-calculator-item__info > span, .weight-calculator-item__subtotal span { display: block; color: #168d7c; font: 500 .6rem "DM Mono", monospace; letter-spacing: .04em; text-transform: uppercase; }
+.weight-calculator-summary strong { display: block; margin-top: .45rem; color: var(--ink); font-size: 1.55rem; }
+.weight-calculator-grid { display: grid; gap: .75rem; }
+.weight-calculator-item { display: grid; grid-template-columns: minmax(14rem, 1fr) minmax(9rem, .42fr) minmax(8rem, .3fr); align-items: end; gap: 1.25rem; padding: 1.1rem 1.2rem; border: 1px solid var(--line); background: rgb(255 255 255 / 72%); }
+.weight-calculator-item__info strong { display: block; margin-top: .35rem; font-size: .9rem; }
+.weight-calculator-item__info small { display: block; margin-top: .35rem; color: var(--muted); font-size: .68rem; }
+.weight-calculator-item__subtotal { min-height: 3rem; padding-bottom: .45rem; text-align: right; }
+.weight-calculator-item__subtotal strong { display: block; margin-top: .35rem; color: #087d6d; font: 700 1rem "DM Mono", monospace; }
+.weight-calculator-item.is-missing-weight { border-color: rgb(166 47 47 / 25%); }
+.weight-calculator-item.is-missing-weight .weight-calculator-item__info small { color: var(--danger); }
 .daily-records { margin-top: clamp(3.5rem, 7vw, 6rem); }
 .daily-records > header { display: flex; align-items: end; justify-content: space-between; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--ink); }
 .daily-records h3 { margin: .25rem 0 0; font-size: clamp(1.3rem, 2vw, 1.8rem); letter-spacing: -.035em; }
@@ -347,9 +361,11 @@ input::placeholder, textarea::placeholder { color: #9aa3a8; }
   .workspace { grid-template-columns: 1fr; }
   .workspace-intro { padding: 2rem clamp(1.25rem, 5vw, 3rem) 0; }
   .workspace-greeting { margin-top: 2.5rem; }
-  .operation-tabs { grid-template-columns: repeat(6, minmax(0, 1fr)); margin-top: 2.5rem; border-bottom: 1px solid rgb(255 255 255 / 18%); }
+  .operation-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 2.5rem; border-bottom: 1px solid rgb(255 255 255 / 18%); }
   .operation-tabs button { border-bottom: 0; }
   .operation-tabs button + button { border-left: 1px solid rgb(255 255 255 / 18%); padding-left: 1rem; }
+  .operation-tabs button:nth-child(n + 5) { border-top: 1px solid rgb(255 255 255 / 18%); }
+  .operation-tabs button:nth-child(5) { border-left: 0; }
   .back-link { display: none; }
   .dispatch-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .report-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -366,10 +382,8 @@ input::placeholder, textarea::placeholder { color: #9aa3a8; }
   .workspace { min-height: calc(100vh - 4.5rem); }
   .workspace-intro h1 { font-size: 2.5rem; }
   .operation-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .operation-tabs button:nth-child(3) { border-left: 0; border-top: 1px solid rgb(255 255 255 / 18%); }
-  .operation-tabs button:nth-child(4) { border-top: 1px solid rgb(255 255 255 / 18%); }
-  .operation-tabs button:nth-child(5) { border-left: 0; border-top: 1px solid rgb(255 255 255 / 18%); }
-  .operation-tabs button:nth-child(6) { border-top: 1px solid rgb(255 255 255 / 18%); }
+  .operation-tabs button:nth-child(n + 3) { border-top: 1px solid rgb(255 255 255 / 18%); }
+  .operation-tabs button:nth-child(odd) { border-left: 0; }
   .operation-tabs button { grid-template-columns: 1.7rem 1fr auto; min-height: 4rem; }
   .operation-tabs button strong { font-size: .75rem; }
   .operation-tabs button span { display: none; }
@@ -378,7 +392,9 @@ input::placeholder, textarea::placeholder { color: #9aa3a8; }
   .operation-heading { align-items: start; }
   .operation-heading h2 { font-size: 3.25rem; }
   .date-field { width: 8.7rem; }
-  .product-grid, .form-extras, .stock-summary, .stock-grid { grid-template-columns: 1fr; }
+  .product-grid, .form-extras, .stock-summary, .stock-grid, .weight-calculator-summary { grid-template-columns: 1fr; }
+  .weight-calculator-item { grid-template-columns: 1fr; align-items: stretch; }
+  .weight-calculator-item__subtotal { min-height: 0; padding: .8rem 0 0; border-top: 1px solid var(--line); text-align: left; }
   .product-entry { grid-template-columns: minmax(0, 1fr) 6.5rem; }
   .primary-button { position: sticky; bottom: .75rem; z-index: 5; box-shadow: 0 8px 25px rgb(6 23 47 / 22%); }
   .dispatch-controls { grid-template-columns: 1fr; }
