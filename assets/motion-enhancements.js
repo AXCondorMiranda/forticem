@@ -12,7 +12,7 @@ const getRevealObserver = () => {
         observer.unobserve(entry.target);
       });
     },
-    { rootMargin: "0px 0px -7%", threshold: 0.08 },
+    { rootMargin: "0px 0px -6%", threshold: 0 },
   );
 
   return revealObserver;

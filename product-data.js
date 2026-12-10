@@ -1,6 +1,10 @@
 // Resúmenes de las fichas técnicas en assets/documents; RELEASE espera su ficha.
 export const additiveProducts = {
   flow: {
+    accent: "#1f6fe5",
+    doseValue: "0,72–1,0",
+    doseUnit: "% del peso del cemento",
+    image: "flow.webp",
     name: "FORTICEM FLOW",
     descriptor: "Plastificante · reductor de agua",
     problem: "Más trabajabilidad para concreto y mortero",
@@ -15,6 +19,10 @@ export const additiveProducts = {
     sheet: "forticem-flow.pdf",
   },
   "flow-plus": {
+    accent: "#5b4be0",
+    doseValue: "0,3–0,7",
+    doseUnit: "% del peso del cemento",
+    image: "flow-plus.webp",
     name: "FORTICEM FLOW+",
     descriptor: "Superplastificante · alta reducción de agua",
     problem: "Mayor fluidez sin aumentar la relación agua/cemento",
@@ -29,6 +37,10 @@ export const additiveProducts = {
     sheet: "forticem-flow-plus.pdf",
   },
   cure: {
+    accent: "#b8720a",
+    doseValue: "1 L",
+    doseUnit: "por 5 m² aprox.",
+    image: "cure.webp",
     name: "FORTICEM CURE",
     descriptor: "Curador formador de película",
     problem: "Ayuda a conservar la humedad durante el curado",
@@ -42,6 +54,10 @@ export const additiveProducts = {
     sheet: "forticem-cure.pdf",
   },
   fast: {
+    accent: "#d9412f",
+    doseValue: "0,5–0,9",
+    doseUnit: "% del peso del cemento",
+    image: "fast.webp",
     name: "FORTICEM FAST",
     descriptor: "Acelerante para concreto y mortero",
     problem: "Reduce el tiempo de fraguado y favorece la resistencia temprana",
@@ -56,6 +72,10 @@ export const additiveProducts = {
     sheet: "forticem-fast.pdf",
   },
   release: {
+    accent: "#5d6b80",
+    doseValue: "",
+    doseUnit: "Para moldes y encofrados",
+    image: "release.webp",
     name: "FORTICEM RELEASE",
     descriptor: "Desmoldante para concreto",
     problem: "Facilitar un desmolde limpio y controlado",
@@ -63,6 +83,10 @@ export const additiveProducts = {
     applications: ["Prefabricados de concreto", "Encofrados", "Procesos repetitivos de moldeo"],
   },
   seal: {
+    accent: "#0a8fb0",
+    doseValue: "1,0–2,0",
+    doseUnit: "% del peso del cemento",
+    image: "seal.webp",
     name: "FORTICEM SEAL",
     descriptor: "Impermeabilizante integral",
     problem: "Reduce la absorción capilar del concreto",

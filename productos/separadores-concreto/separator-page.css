@@ -239,3 +239,9 @@
   .measure-grid button { transition: none; }
   .separator-gallery__card img { transition: none; }
 }
+
+/* Reproductor vertical para videos y fotos verticales en escritorio */
+.separator-gallery__stage { position: relative; }
+.separator-gallery__stage img, .separator-gallery__stage video { position: absolute; inset: .5rem; width: calc(100% - 1rem); height: calc(100% - 1rem); max-width: none; max-height: none; object-fit: contain; }
+.separator-gallery__stage video { background: #000; border-radius: .5rem; }
+.separator-gallery__dialog.is-portrait { width: min(calc(100vw - 2rem), max(24rem, calc((min(100dvh - 2rem, 60rem) - 7.5rem) * 0.5625 + 1rem))); }
