@@ -3,9 +3,8 @@ import { buildWhatsAppUrl } from "../quote.js";
 export const mountQuickQuote = () => {
   if (document.querySelector("[data-whatsapp-quick-quote]")) return;
 
-  const productName = document.body.dataset.productSlug
-    ? document.title.split("|")[0].trim()
-    : "";
+  const productName = document.body.dataset.productName
+    || (document.body.dataset.productSlug ? document.title.split("|")[0].trim() : "");
   const message = productName
     ? `Hola FORTICEM, quisiera una cotización rápida de ${productName}.`
     : "Hola FORTICEM, quisiera solicitar una cotización rápida.";
@@ -27,4 +26,12 @@ export const mountQuickQuote = () => {
   `;
 
   document.body.append(link);
+
+  // Se repliega al llegar al pie de página para no tapar sus enlaces.
+  const footer = document.querySelector(".site-footer, .separator-final-cta, .precast-final-cta");
+  if (footer && "IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      link.classList.toggle("is-tucked", entry.isIntersecting);
+    }, { threshold: 0.05 }).observe(footer);
+  }
 };

@@ -1,0 +1,99 @@
+/* Componentes compartidos de las fichas King Block, Adoquines y Escantillones.
+   Se apoya en separadores-concreto/separator-page.css para hero, secciones y CTA. */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.precast-section { scroll-margin-top: 6rem; }
+.precast-common { scroll-margin-top: 6rem; }
+
+/* Listas de especificaciones (claro y oscuro) */
+.precast-spec-list { display: grid; margin: 0; border-top: 1px solid var(--color-concrete-300); }
+.precast-spec-list > div { display: grid; grid-template-columns: minmax(8rem, 0.8fr) 1.2fr; gap: 1rem; padding: 0.8rem 0; border-bottom: 1px solid var(--color-concrete-300); }
+.precast-spec-list dt { color: var(--color-graphite); font-size: 0.66rem; letter-spacing: 0.07em; text-transform: uppercase; }
+.precast-spec-list dd { margin: 0; color: var(--color-navy); font-family: var(--font-display); font-size: 0.9rem; font-weight: 700; line-height: 1.4; }
+.precast-spec-list--dark { align-self: start; border-top-color: rgb(255 255 255 / 16%); }
+.precast-spec-list--dark > div { padding: 1.05rem 0; border-bottom-color: rgb(255 255 255 / 16%); }
+.precast-spec-list--dark dt { color: rgb(255 255 255 / 52%); }
+.precast-spec-list--dark dd { color: var(--color-white); }
+
+/* King Block: tarjetas de variantes */
+.precast-variants { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: clamp(3rem, 6vw, 6rem); }
+.precast-variant { display: grid; grid-template-rows: auto 1fr auto; gap: 1.5rem; padding: clamp(1.4rem, 2.4vw, 2rem); border: 1px solid var(--color-concrete-300); border-radius: var(--radius-lg, 1rem); background: var(--color-white); scroll-margin-top: 7rem; transition: border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease; }
+.precast-variant:hover,
+.precast-variant:focus-within,
+.precast-variant:target { border-color: var(--color-turquoise-hover); box-shadow: 0 1.2rem 2.8rem rgb(4 20 47 / 10%); transform: translateY(-0.2rem); }
+.precast-variant header span { color: var(--color-turquoise-hover); font-family: var(--font-display); font-size: 0.7rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+.precast-variant h3 { margin: 0.6rem 0 0; font-family: var(--font-display); font-size: clamp(1.7rem, 2.6vw, 2.4rem); line-height: 1; letter-spacing: -0.04em; text-transform: uppercase; }
+.precast-variant header p { margin: 0.75rem 0 0; color: var(--color-graphite); line-height: 1.55; }
+.precast-variant .precast-spec-list > div { grid-template-columns: 1fr; gap: 0.25rem; padding: 0.7rem 0; }
+.precast-variant footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.precast-variant footer a,
+.precast-thickness > a { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.85rem 1.05rem; border-radius: 0.6rem; color: var(--color-navy); background: var(--color-turquoise); font: 800 0.7rem var(--font-display); letter-spacing: 0.04em; text-transform: uppercase; transition: background 160ms ease; }
+.precast-variant footer a:hover,
+.precast-variant footer a:focus-visible,
+.precast-thickness > a:hover,
+.precast-thickness > a:focus-visible { background: var(--color-turquoise-hover); }
+.precast-variant footer .precast-variant__sheet { padding-inline: 0.2rem; color: var(--color-navy); background: none; }
+.precast-variant footer .precast-variant__sheet:hover,
+.precast-variant footer .precast-variant__sheet:focus-visible { color: var(--color-turquoise-hover); background: none; }
+
+/* Adoquines: espesores y colores */
+.precast-thickness-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin-top: clamp(3rem, 6vw, 6rem); padding: 1px; background: var(--color-concrete-300); }
+.precast-thickness { display: grid; gap: 1.5rem; align-content: start; padding: clamp(1.4rem, 2.4vw, 2rem); background: var(--color-white); }
+.precast-thickness__value { display: flex; align-items: baseline; gap: 0.6rem; margin: 0; }
+.precast-thickness__value strong { font-family: var(--font-display); font-size: clamp(3.5rem, 6vw, 5.5rem); line-height: 0.8; letter-spacing: -0.06em; }
+.precast-thickness__value span { color: var(--color-turquoise-hover); font: 800 0.72rem var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; }
+.precast-thickness > a { justify-self: start; }
+.precast-swatches { display: flex; flex-wrap: wrap; gap: 1.2rem; margin: 2rem 0 0; padding: 0; list-style: none; }
+.precast-swatches li { display: grid; justify-items: center; gap: 0.5rem; }
+.precast-swatches i { width: 3.2rem; aspect-ratio: 1; border: 1px solid rgb(255 255 255 / 30%); border-radius: 0.65rem; background: linear-gradient(135deg, rgb(255 255 255 / 16%), transparent 55%), var(--swatch); box-shadow: inset 0 -0.35rem 0 rgb(0 0 0 / 18%); }
+.precast-swatches span { color: rgb(255 255 255 / 70%); font-size: 0.66rem; letter-spacing: 0.07em; text-transform: uppercase; }
+
+/* Escantillones: tablas de precios */
+.precast-price-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 1rem; margin-top: clamp(3rem, 6vw, 6rem); }
+.precast-price-table { overflow: hidden; border: 1px solid var(--color-concrete-300); border-radius: var(--radius-lg, 1rem); background: var(--color-white); }
+.precast-price-table h3 { margin: 0; padding: 1.1rem 1.3rem; color: var(--color-white); background: var(--color-navy-soft); font-family: var(--font-display); font-size: 1rem; letter-spacing: 0.02em; text-transform: uppercase; }
+.precast-price-table table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.precast-price-table th,
+.precast-price-table td { padding: 0.8rem 1.3rem; border-bottom: 1px solid var(--color-concrete-100); text-align: left; }
+.precast-price-table thead th { color: var(--color-graphite); font-size: 0.62rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.precast-price-table tbody th { font-family: var(--font-display); font-size: 0.95rem; }
+.precast-price-table td { color: var(--color-navy); font-family: var(--font-display); font-weight: 700; }
+.precast-price-table tbody tr { transition: background 160ms ease; }
+.precast-price-table tbody tr:hover { background: var(--color-concrete-50); }
+.precast-price-table tbody tr:last-child > * { border-bottom: 0; }
+.precast-price-table td:last-child { text-align: right; }
+.precast-price-table td a { color: var(--color-turquoise-hover); font-size: 0.68rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; }
+.precast-price-table td a:hover,
+.precast-price-table td a:focus-visible { color: var(--color-navy); }
+
+@media (max-width: 64rem) {
+  .precast-variants,
+  .precast-thickness-grid { grid-template-columns: 1fr; }
+  .precast-price-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 48rem) {
+  .precast-spec-list > div { grid-template-columns: 1fr; gap: 0.25rem; }
+  .precast-price-table th,
+  .precast-price-table td { padding: 0.75rem 0.55rem; white-space: nowrap; }
+  .precast-price-table th:first-child,
+  .precast-price-table td:first-child { padding-left: 0.9rem; }
+  .precast-price-table td:last-child { padding-right: 0.9rem; }
+  .precast-price-table tbody th,
+  .precast-price-table td { font-size: 0.84rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .precast-variant { transition: none; }
+  .precast-variant:hover,
+  .precast-variant:focus-within,
+  .precast-variant:target { transform: none; }
+}

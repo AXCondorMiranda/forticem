@@ -146,3 +146,9 @@
 @media (max-width: 38rem) { .grass-gallery__grid { grid-template-columns: 1fr; } .grass-gallery__card { aspect-ratio: 1.35; } .grass-gallery__dialog { width: calc(100vw - 1rem); height: calc(100dvh - 1rem); } }
 @media (max-width: 30rem) { .grass-header__quote { padding: .75rem; gap: .4rem; } .grass-family__card { grid-template-columns: 1fr; } .grass-family__image, .grass-family__reference { min-height: 17rem; } .grass-prices { grid-template-columns: 1fr; } .grass-detail__actions .grass-button { width: 100%; } }
 @media (prefers-reduced-motion: reduce) { .grass-family__card, .grass-gallery__card img { transition: none; } }
+
+/* Reproductor vertical para videos y fotos verticales en escritorio */
+.grass-gallery__stage { position: relative; }
+.grass-gallery__stage img, .grass-gallery__stage video { position: absolute; inset: .5rem; width: calc(100% - 1rem); height: calc(100% - 1rem); max-width: none; max-height: none; object-fit: contain; }
+.grass-gallery__stage video { background: #000; border-radius: .5rem; }
+.grass-gallery__dialog.is-portrait { width: min(calc(100vw - 2rem), max(24rem, calc((min(100dvh - 2rem, 60rem) - 7.5rem) * 0.5625 + 1rem))); }

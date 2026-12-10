@@ -51,6 +51,14 @@ function showGalleryItem(index) {
     media.alt = card.querySelector("img")?.alt || card.dataset.galleryTitle;
   }
   media.src = card.dataset.gallerySrc;
+  const setOrientation = (width, height) => {
+    if (width && height) galleryDialog.classList.toggle("is-portrait", height > width * 1.1);
+  };
+  const thumbnail = card.querySelector("img");
+  setOrientation(thumbnail?.naturalWidth, thumbnail?.naturalHeight);
+  media.addEventListener(media instanceof HTMLVideoElement ? "loadedmetadata" : "load", () => {
+    setOrientation(media.videoWidth || media.naturalWidth, media.videoHeight || media.naturalHeight);
+  });
   galleryStage.replaceChildren(media);
   galleryCount.textContent = `${String(activeIndex + 1).padStart(2, "0")} / ${String(visibleCards.length).padStart(2, "0")}`;
   galleryTitle.textContent = card.dataset.galleryTitle;

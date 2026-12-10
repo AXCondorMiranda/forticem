@@ -1,5 +1,5 @@
-import { mountQuickQuote } from "./whatsapp-cta.js";
-import { mountMotionEnhancements } from "./motion-enhancements.js";
+import { mountQuickQuote } from "./whatsapp-cta.js?v=20261210-1";
+import { mountMotionEnhancements } from "./motion-enhancements.js?v=20261210-1";
 
 mountQuickQuote();
 mountMotionEnhancements();
@@ -95,3 +95,5 @@ document.addEventListener("keydown", (event) => {
 window.matchMedia("(min-width: 80rem)").addEventListener("change", (event) => {
   if (event.matches) closeMenu();
 });
+
+import("./separator-buddy.js?v=20261210-7").then(({ mountSeparatorBuddy }) => mountSeparatorBuddy());

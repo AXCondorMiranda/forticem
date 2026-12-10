@@ -1,8 +1,8 @@
-import { getApprovedCompanies } from "./companies-data.js?v=20260917-6";
-import { getFeaturedDeliveries } from "./deliveries-data.js?v=20260916-2";
+import { getApprovedCompanies } from "./companies-data.js?v=20261210-1";
+import { getFeaturedDeliveries } from "./deliveries-data.js?v=20261210-2";
 import { buildAdvisorUrl, buildQuoteMessage, buildWhatsAppUrl } from "./quote.js";
-import { mountQuickQuote } from "./assets/whatsapp-cta.js";
-import { mountMotionEnhancements } from "./assets/motion-enhancements.js";
+import { mountQuickQuote } from "./assets/whatsapp-cta.js?v=20261210-1";
+import { mountMotionEnhancements } from "./assets/motion-enhancements.js?v=20261210-1";
 
 mountQuickQuote();
 mountMotionEnhancements();
@@ -30,11 +30,11 @@ const productCategories = [
   },
   {
     label: "Bloques",
-    href: "#productos",
+    href: "productos/king-block/",
     children: [
-      { label: "King Block P9", href: "#productos" },
-      { label: "King Block P12", href: "#productos" },
-      { label: "King Block P13", href: "#productos" },
+      { label: "King Block P9", meta: "9 × 19 × 39 cm", href: "productos/king-block/#p9" },
+      { label: "King Block P12", meta: "12 × 19 × 39 cm", href: "productos/king-block/#p12" },
+      { label: "King Block P14", meta: "14 × 19 × 39 cm", href: "productos/king-block/#p14" },
     ],
   },
   {
@@ -55,8 +55,14 @@ const productCategories = [
       { label: "10 cm", meta: "Obras especiales", href: "productos/separadores-concreto/#medidas" },
     ],
   },
-  { label: "Accesorios", href: "#productos" },
-  { label: "Instalaciones y otros", href: "#productos" },
+  {
+    label: "Pavimentos y obra",
+    href: "#productos",
+    children: [
+      { label: "Adoquines", meta: "20 × 10 cm · 4, 6 y 8 cm", href: "productos/adoquines/" },
+      { label: "Escantillones", meta: "10 a 70 cm", href: "productos/escantillones/" },
+    ],
+  },
 ];
 
 const solutionCategories = [
@@ -156,7 +162,7 @@ const featuredProducts = [
     slug: "king-block",
     name: "King Block",
     category: "Prefabricados / Bloques",
-    description: "Bloques de concreto en variantes P9, P12 y P13.",
+    description: "Bloques de concreto en variantes P9, P12 y P14.",
     image: {
       avif: "assets/images/products/king-block-familia-studio-v1.avif",
       webp: "assets/images/products/king-block-familia-studio-v1.webp",
@@ -165,11 +171,11 @@ const featuredProducts = [
       height: 1080,
       sizes: "(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw",
     },
-    alt: "Familia King Block FORTICEM en variantes P9, P12 y P13",
-    technicalMetric: "P9 / P12 / P13",
+    alt: "Familia King Block FORTICEM en variantes P9, P12 y P14",
+    technicalMetric: "P9 / P12 / P14",
     technicalLabel: "Variantes",
-    href: "#cotizacion",
-    cta: "Cotizar King Block",
+    href: "productos/king-block/",
+    cta: "Ver King Block",
     theme: "concrete",
     layout: "king-block",
     featured: true,
@@ -179,7 +185,7 @@ const featuredProducts = [
     slug: "escantillones",
     name: "Escantillones",
     category: "Prefabricados / Obra",
-    description: "Guías de concreto para alinear y controlar la ejecución en obra.",
+    description: "Escantillones de concreto de 10 a 70 cm, con precio por ciento y millar.",
     image: {
       avif: "assets/images/products/escantillones-studio-v2.avif",
       webp: "assets/images/products/escantillones-studio-v2.webp",
@@ -191,8 +197,8 @@ const featuredProducts = [
     alt: "Cinco escantillones de concreto FORTICEM en fotografía de estudio",
     technicalMetric: null,
     technicalLabel: null,
-    href: "#cotizacion",
-    cta: "Cotizar escantillones",
+    href: "productos/escantillones/",
+    cta: "Ver escantillones",
     theme: "white",
     layout: "escantillones",
     featured: true,
@@ -202,7 +208,7 @@ const featuredProducts = [
     slug: "adoquines",
     name: "Adoquines",
     category: "Prefabricados / Pavimentos",
-    description: "Acabados rojo, gris y negro para pavimentos y áreas exteriores.",
+    description: "Adoquines de 4, 6 y 8 cm en rojo, natural, amarillo y negro.",
     image: {
       avif: "assets/images/products/adoquines-colores-studio-v1.avif",
       webp: "assets/images/products/adoquines-colores-studio-v1.webp",
@@ -214,8 +220,8 @@ const featuredProducts = [
     alt: "Adoquines de concreto FORTICEM en acabados rojo, gris y negro",
     technicalMetric: null,
     technicalLabel: null,
-    href: "#cotizacion",
-    cta: "Cotizar adoquines",
+    href: "productos/adoquines/",
+    cta: "Ver adoquines",
     theme: "concrete",
     layout: "adoquines",
     featured: true,
@@ -686,7 +692,7 @@ if (!worldsSection || reduceMotion.matches || !("IntersectionObserver" in window
       revealWorlds();
       observer.disconnect();
     },
-    { rootMargin: "0px 0px -12%", threshold: 0.12 },
+    { rootMargin: "0px 0px -6%", threshold: 0 },
   );
 
   worldsObserver.observe(worldsSection);
@@ -707,7 +713,7 @@ if (!featuredSection || reduceMotion.matches || !("IntersectionObserver" in wind
       revealFeaturedProducts();
       observer.disconnect();
     },
-    { rootMargin: "0px 0px -10%", threshold: 0.08 },
+    { rootMargin: "0px 0px -6%", threshold: 0 },
   );
 
   featuredObserver.observe(featuredSection);
@@ -780,7 +786,7 @@ if (!operationalTrust || reduceMotion.matches || !("IntersectionObserver" in win
       revealOperationalTrust();
       observer.disconnect();
     },
-    { rootMargin: "0px 0px -10%", threshold: 0.08 },
+    { rootMargin: "0px 0px -6%", threshold: 0 },
   );
 
   operationalObserver.observe(operationalTrust);
@@ -801,7 +807,7 @@ if (!plantsSection || reduceMotion.matches || !("IntersectionObserver" in window
       revealPlants();
       observer.disconnect();
     },
-    { rootMargin: "0px 0px -8%", threshold: 0.06 },
+    { rootMargin: "0px 0px -6%", threshold: 0 },
   );
 
   plantsObserver.observe(plantsSection);
@@ -818,7 +824,7 @@ const createDeliveryCard = (delivery, index) => {
   const link = document.createElement("a");
   link.className = "delivery-card__link";
   link.href = delivery.href || `/entregas/${delivery.slug}`;
-  link.setAttribute("aria-label", `Ver entrega de ${delivery.product} en ${delivery.city}`);
+  link.setAttribute("aria-label", `Ver entrega de ${delivery.product}: ${delivery.label || delivery.city}`);
 
   const figure = document.createElement("figure");
   figure.className = "delivery-card__media";
@@ -858,7 +864,7 @@ const createDeliveryCard = (delivery, index) => {
 
   const location = document.createElement("span");
   location.className = "delivery-card__city";
-  location.textContent = delivery.city;
+  location.textContent = delivery.label || delivery.city;
 
   const title = document.createElement("h3");
   title.textContent = delivery.product;
@@ -908,7 +914,7 @@ if (!deliveriesSection || reduceMotion.matches || !("IntersectionObserver" in wi
       revealDeliveries();
       observer.disconnect();
     },
-    { rootMargin: "0px 0px -8%", threshold: 0.06 },
+    { rootMargin: "0px 0px -6%", threshold: 0 },
   );
 
   deliveriesObserver.observe(deliveriesSection);
@@ -1143,24 +1149,10 @@ const updateCompanyRing = () => {
   });
 };
 
-if (companyGrid && approvedCompanies.length) {
-  const companyFragment = document.createDocumentFragment();
-  approvedCompanies.forEach((company, index) => {
-    companyFragment.append(createCompanyItem(company, index));
-  });
-  companyGrid.append(companyFragment);
-  companyItems = [...companyGrid.querySelectorAll("[data-company-item]")];
-  companyRingStep = 360 / companyItems.length;
-  companyItems.forEach((item, index) => {
-    item.style.setProperty("--company-ring-angle", `${index * companyRingStep}deg`);
-  });
-  updateCompanyRing();
-  companyCarousel?.removeAttribute("hidden");
-  companyEmpty?.setAttribute("hidden", "");
-} else {
-  companyCarousel?.setAttribute("hidden", "");
-  companyGrid?.setAttribute("hidden", "");
-}
+// El carrusel 3D se reemplazó por la banda continua (ver más abajo). No se construyen
+// sus elementos para no descargar las fotos de los locales hasta abrir una ficha.
+companyCarousel?.setAttribute("hidden", "");
+companyGrid?.setAttribute("hidden", "");
 
 const moveCompanyCarousel = (direction) => {
   if (!companyGrid || !companyItems.length) return;
@@ -1300,7 +1292,7 @@ if (
       revealTrustedCompanies();
       observer.disconnect();
     },
-    { rootMargin: "0px 0px -8%", threshold: 0.08 },
+    { rootMargin: "0px 0px -6%", threshold: 0 },
   );
 
   companiesObserver.observe(trustedCompaniesSection);
@@ -1431,14 +1423,14 @@ if (!quoteSection || reduceMotion.matches || !("IntersectionObserver" in window)
       revealQuoteSection();
       observer.disconnect();
     },
-    { rootMargin: "0px 0px -8%", threshold: 0.06 },
+    { rootMargin: "0px 0px -6%", threshold: 0 },
   );
 
   quoteObserver.observe(quoteSection);
 }
 
 const footerProductLinks = featuredProducts
-  .filter(({ slug }) => ["block-michi", "separadores-concreto", "aditivos-forticem", "king-block", "adoquines"].includes(slug))
+  .filter(({ slug }) => ["block-michi", "separadores-concreto", "aditivos-forticem", "king-block", "escantillones", "adoquines"].includes(slug))
   .map(({ slug, name, href }) => ({
     label: slug === "aditivos-forticem" ? "Aditivos FORTICEM" : name,
     href,
@@ -1471,6 +1463,8 @@ const footerSections = [
     title: "Recursos",
     links: [
       { label: "Familia Block Grass", href: "productos/block-grass/" },
+      { label: "Ficha técnica separadores", href: "assets/documents/ficha-tecnica-separadores-concreto.pdf" },
+      { label: "Ficha técnica Block Grass", href: "assets/documents/ficha-tecnica-block-grass-michi-forticem.pdf" },
       { label: "Cotizador por WhatsApp", href: "#cotizacion" },
     ],
   },
@@ -1507,3 +1501,156 @@ const footerAdvisorUrl = buildAdvisorUrl();
 if (footerYear) footerYear.textContent = new Date().getFullYear();
 if (footerWhatsApp) footerWhatsApp.href = footerAdvisorUrl;
 if (footerAdvisor) footerAdvisor.href = footerAdvisorUrl;
+
+const statCounters = [...document.querySelectorAll("[data-count-to]")];
+
+const formatCount = (element, value) => {
+  const pad = Number(element.dataset.countPad || 0);
+  element.textContent = String(value).padStart(pad, "0");
+};
+
+if (statCounters.length && !reduceMotion.matches && "IntersectionObserver" in window) {
+  statCounters.forEach((element) => formatCount(element, 0));
+  const counterObserver = new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        observer.unobserve(entry.target);
+        const element = entry.target;
+        const target = Number(element.dataset.countTo);
+        const duration = 1100;
+        const start = performance.now();
+        const tick = (now) => {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - (1 - progress) ** 3;
+          formatCount(element, Math.round(target * eased));
+          if (progress < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      });
+    },
+    { threshold: 0.6 },
+  );
+  statCounters.forEach((element) => counterObserver.observe(element));
+}
+
+// Franja de video: carga y reproduce solo cuando está en pantalla.
+const productionReel = document.querySelector("[data-production-reel]");
+const productionVideo = productionReel?.querySelector("[data-production-video]");
+const productionToggle = productionReel?.querySelector("[data-production-toggle]");
+const productionToggleLabel = productionReel?.querySelector("[data-production-toggle-label]");
+let productionPausedByUser = reduceMotion.matches;
+
+const setProductionToggle = () => {
+  if (!productionToggle || !productionVideo) return;
+  const paused = productionVideo.paused;
+  productionToggle.setAttribute("aria-pressed", String(paused));
+  productionToggle.classList.toggle("is-paused", paused);
+  if (productionToggleLabel) productionToggleLabel.textContent = paused ? "Reproducir video" : "Pausar video";
+};
+
+const loadProductionVideo = () => {
+  const source = productionVideo?.querySelector("source[data-src]");
+  if (!source) return;
+  source.src = source.dataset.src;
+  source.removeAttribute("data-src");
+  productionVideo.load();
+};
+
+if (productionVideo) {
+  productionVideo.addEventListener("play", setProductionToggle);
+  productionVideo.addEventListener("pause", setProductionToggle);
+  setProductionToggle();
+
+  productionToggle?.addEventListener("click", () => {
+    loadProductionVideo();
+    if (productionVideo.paused) {
+      productionPausedByUser = false;
+      productionVideo.play().catch(() => {});
+    } else {
+      productionPausedByUser = true;
+      productionVideo.pause();
+    }
+  });
+
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          if (productionPausedByUser) return;
+          loadProductionVideo();
+          productionVideo.play().catch(() => {});
+        } else if (!productionVideo.paused) {
+          productionVideo.pause();
+        }
+      },
+      { rootMargin: "200px 0px", threshold: 0.15 },
+    ).observe(productionReel);
+  }
+}
+
+// Mapa de cobertura: dibuja las rutas al entrar en pantalla.
+const coverageMap = document.querySelector("[data-coverage-map]");
+if (coverageMap) {
+  if (reduceMotion.matches || !("IntersectionObserver" in window)) {
+    coverageMap.classList.add("is-drawn");
+  } else {
+    new IntersectionObserver(
+      ([entry], observer) => {
+        if (!entry.isIntersecting) return;
+        coverageMap.classList.add("is-drawn");
+        observer.disconnect();
+      },
+      { threshold: 0.3 },
+    ).observe(coverageMap);
+  }
+}
+
+// Clientes: banda continua de logos en lugar del carrusel 3D.
+if (companyCarousel && approvedCompanies.length) {
+  const marquee = document.createElement("div");
+  marquee.className = "company-marquee";
+  marquee.dataset.companiesReveal = "";
+
+  const list = document.createElement("ul");
+  list.className = "company-marquee__track";
+  list.setAttribute("aria-label", "Empresas que trabajan con FORTICEM");
+
+  const minimumItems = 12;
+  const copiesPerHalf = Math.max(1, Math.ceil(minimumItems / approvedCompanies.length));
+
+  for (let half = 0; half < 2; half += 1) {
+    for (let copy = 0; copy < copiesPerHalf; copy += 1) {
+      approvedCompanies.forEach((company) => {
+        const isOriginal = half === 0 && copy === 0;
+        const item = document.createElement("li");
+        item.className = "company-marquee__item";
+        if (!isOriginal) item.setAttribute("aria-hidden", "true");
+
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "company-marquee__button";
+        button.setAttribute("aria-label", `Ver ficha de ${company.name}, ${company.coverage}`);
+        if (!isOriginal) button.tabIndex = -1;
+        button.addEventListener("click", () => openCompanyShowcase(company, button));
+
+        const logo = createCompanyLogo(company, "company-marquee__logo", company.logo);
+        if (!isOriginal) logo.alt = "";
+        const place = document.createElement("span");
+        place.className = "company-marquee__place";
+        place.textContent = company.coverage;
+
+        button.append(logo, place);
+        item.append(button);
+        list.append(item);
+      });
+    }
+  }
+
+  marquee.append(list);
+  companyCarousel.before(marquee);
+  companyCarousel.hidden = true;
+  companyCarousel.classList.add("is-replaced");
+}
+
+import("./assets/separator-buddy.js?v=20261210-7").then(({ mountSeparatorBuddy }) => mountSeparatorBuddy());

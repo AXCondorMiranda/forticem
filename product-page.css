@@ -296,3 +296,188 @@
     justify-content: center;
   }
 }
+
+/* Rediseño 2026-12: envase del producto, color propio y datos clave */
+.product-page {
+  --accent: var(--color-turquoise);
+}
+
+.product-page__hero::after {
+  position: absolute;
+  top: 10%;
+  right: -10%;
+  width: 46rem;
+  height: 46rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 34%, transparent), transparent 65%);
+  content: "";
+  pointer-events: none;
+}
+
+.product-page__hero-inner {
+  z-index: 1;
+}
+
+.product-page__eyebrow {
+  color: color-mix(in srgb, var(--accent) 55%, var(--color-turquoise));
+}
+
+.product-page__visual--pack {
+  display: grid;
+  place-items: end center;
+  padding: clamp(2rem, 4vw, 3rem) 1rem 0;
+  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  background:
+    radial-gradient(circle at 50% 75%, color-mix(in srgb, var(--accent) 28%, transparent), transparent 62%),
+    linear-gradient(180deg, #e3e6e9 0%, #c7cbcf 100%);
+}
+
+.product-page__visual--pack img {
+  width: auto;
+  max-width: 70%;
+  height: 86%;
+  object-fit: contain;
+  filter: drop-shadow(0 1.75rem 1.5rem rgb(4 20 47 / 28%));
+  animation: product-pack-float 7s ease-in-out infinite;
+}
+
+.product-page__visual--pack figcaption {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  color: var(--color-navy);
+  background: rgb(255 255 255 / 82%);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  backdrop-filter: blur(6px);
+}
+
+@keyframes product-pack-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.product-page__facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, auto));
+  justify-content: start;
+  gap: 0;
+  margin: var(--space-8) 0 0;
+  border-top: 1px solid rgb(255 255 255 / 14%);
+}
+
+.product-page__facts > div {
+  padding: 1.1rem 1.5rem 0 0;
+  margin-right: 1.5rem;
+  border-right: 1px solid rgb(255 255 255 / 12%);
+}
+
+.product-page__facts > div:last-child {
+  margin-right: 0;
+  border-right: 0;
+}
+
+.product-page__facts dt {
+  color: rgb(255 255 255 / 52%);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.product-page__facts dd {
+  margin: 0.35rem 0 0;
+  color: var(--color-white);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.product-page__facts dd a {
+  color: color-mix(in srgb, var(--accent) 45%, var(--color-turquoise));
+}
+
+.product-page__facts dd a:hover {
+  text-decoration: underline;
+}
+
+.product-page__applications {
+  counter-reset: application;
+}
+
+.product-page__applications li {
+  position: relative;
+  padding-left: 2.6rem;
+  counter-increment: application;
+}
+
+.product-page__applications li::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: 800;
+  content: counter(application, decimal-leading-zero);
+  transform: translateY(-50%);
+}
+
+.product-page__body h2::after {
+  display: block;
+  width: 3.5rem;
+  height: 3px;
+  margin-top: 1.5rem;
+  background: var(--accent);
+  content: "";
+}
+
+@media (max-width: 47.99rem) {
+  .product-page__facts {
+    grid-template-columns: 1fr;
+  }
+
+  .product-page__facts > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 0;
+    padding: 0.8rem 0;
+    border-right: 0;
+    border-bottom: 1px solid rgb(255 255 255 / 10%);
+  }
+
+  .product-page__facts dd {
+    margin: 0;
+    text-align: right;
+  }
+
+  .product-page__visual--pack {
+    aspect-ratio: 1 / 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-page__visual--pack img {
+    animation: none;
+  }
+}
+
+.product-page__visual--pack {
+  background:
+    radial-gradient(circle at 50% 80%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 60%),
+    linear-gradient(180deg, #e9eaec 0%, #cfd2d5 100%);
+}
+
+.product-page__visual--pack img {
+  height: 92%;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18%, #000 82%, transparent 100%), linear-gradient(180deg, transparent 0, #000 10%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent 0, #000 18%, #000 82%, transparent 100%), linear-gradient(180deg, transparent 0, #000 10%);
+  mask-composite: intersect;
+  filter: none;
+}

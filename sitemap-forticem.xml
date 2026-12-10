@@ -1,39 +1,66 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://forticemgroup.com/</loc>
-    <lastmod>2026-09-22</lastmod>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://forticemgroup.com/assets/images/social/forticem-og-v2.jpg</image:loc></image:image>
+    <image:image><image:loc>https://forticemgroup.com/assets/images/deliveries/separadores-juliaca-v1.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://forticemgroup.com/assets/images/deliveries/block-grass-camioneta-v1.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://forticemgroup.com/assets/images/operations/planta-ventanilla.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://forticemgroup.com/productos/block-grass/</loc>
-    <lastmod>2026-09-24</lastmod>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://forticemgroup.com/assets/images/products/block-michi-studio-v3.png</image:loc></image:image>
+    <image:image><image:loc>https://forticemgroup.com/assets/images/products/block-grass-tipo-8-reference.png</image:loc></image:image>
+    <image:image><image:loc>https://forticemgroup.com/assets/images/block-grass-entregas/entrega-trailer.jpeg</image:loc></image:image>
   </url>
   <url>
     <loc>https://forticemgroup.com/productos/separadores-concreto/</loc>
-    <lastmod>2026-09-22</lastmod>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://forticemgroup.com/assets/images/products/separadores-concreto-studio-v2.png</image:loc></image:image>
+    <image:image><image:loc>https://forticemgroup.com/assets/images/deliveries/separadores-ica-v1.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://forticemgroup.com/assets/images/deliveries/separadores-juliaca-v1.jpeg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://forticemgroup.com/productos/king-block/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://forticemgroup.com/assets/images/products/king-block-familia-studio-v1.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://forticemgroup.com/productos/adoquines/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://forticemgroup.com/assets/images/products/adoquines-colores-studio-v1.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://forticemgroup.com/productos/escantillones/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://forticemgroup.com/assets/images/products/escantillones-studio-v2.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://forticemgroup.com/aditivos/flow/</loc>
-    <lastmod>2026-09-22</lastmod>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://forticemgroup.com/assets/images/products/aditivos-forticem-familia-studio-v1.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://forticemgroup.com/aditivos/flow-plus/</loc>
-    <lastmod>2026-09-22</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://forticemgroup.com/aditivos/cure/</loc>
-    <lastmod>2026-09-22</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://forticemgroup.com/aditivos/fast/</loc>
-    <lastmod>2026-09-22</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://forticemgroup.com/aditivos/release/</loc>
-    <lastmod>2026-09-22</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://forticemgroup.com/aditivos/seal/</loc>
-    <lastmod>2026-09-22</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
 </urlset>
