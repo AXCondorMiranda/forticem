@@ -161,6 +161,7 @@ function errorLabel(error) {
   if (/email not confirmed/i.test(message)) return "El correo aún no ha sido confirmado.";
   if (/failed to fetch|networkerror|load failed/i.test(message)) return "No hay conexión con el servidor. Revisa tu internet e inténtalo otra vez.";
   if (/permission|permiso|row-level security/i.test(message)) return "Tu cuenta no tiene permiso para realizar esta acción.";
+  if (/quantity_integer|check constraint/i.test(message)) return "Las cantidades deben ser números enteros, sin puntos ni comas.";
   if (/password should be at least|contraseña.*8/i.test(message)) return "La contraseña debe tener al menos 8 caracteres.";
   return message;
 }
@@ -232,8 +233,8 @@ function productEntry(product, kind) {
   const input = document.createElement("input");
   input.type = "number";
   input.min = "0";
-  input.step = "0.001";
-  input.inputMode = "decimal";
+  input.step = "1";
+  input.inputMode = "numeric";
   input.placeholder = "0";
   input.dataset.productId = product.id;
   input.dataset.kind = kind;
@@ -1470,6 +1471,7 @@ dom.productionForm.addEventListener("submit", async (event) => {
   if (!permission("record_production")) return setMessage(dom.productionMessage, "Tu cuenta no tiene permiso para registrar producción.");
   const entries = selectedEntries("production");
   if (!entries.length) return setMessage(dom.productionMessage, "Ingresa al menos una cantidad mayor que cero.");
+  if (entries.some(({ quantity }) => !Number.isInteger(quantity))) return setMessage(dom.productionMessage, "Las cantidades deben ser números enteros, sin puntos ni comas.");
   const form = new FormData(dom.productionForm);
   const optional = (value) => String(value || "").trim() || null;
   const rows = entries.map(({ product, quantity }) => ({
@@ -1507,6 +1509,7 @@ dom.demoldingForm.addEventListener("submit", async (event) => {
   if (!permission("record_demolding")) return setMessage(dom.demoldingMessage, "Tu cuenta no tiene permiso para registrar desmolde.");
   const entries = selectedEntries("demolding");
   if (!entries.length) return setMessage(dom.demoldingMessage, "Ingresa al menos una cantidad mayor que cero.");
+  if (entries.some(({ quantity }) => !Number.isInteger(quantity))) return setMessage(dom.demoldingMessage, "Las cantidades deben ser números enteros, sin puntos ni comas.");
   const form = new FormData(dom.demoldingForm);
   const optional = (value) => String(value || "").trim() || null;
   const overrideReason = optional(form.get("overrideReason"));
